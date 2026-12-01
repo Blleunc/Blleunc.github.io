@@ -48,12 +48,13 @@ button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]
 
 /* ── nav ── */
 .nav{position:sticky;top:0;z-index:55;background:rgba(3,41,31,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,162,39,.35)}
-.nav-in{display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 0}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0}
+.nav-name{color:#fff;font-family:"Noto Serif Bengali",serif;font-weight:700;font-size:1.05rem;text-decoration:none;white-space:nowrap}
 .nav-links{display:flex;gap:4px;flex-wrap:wrap}
 .nav-links a{color:#dcebe2;text-decoration:none;font-size:.95rem;padding:6px 12px;border-radius:10px;min-height:30px;display:inline-flex;align-items:center}
 .nav-links a:hover{background:rgba(201,162,39,.22);color:#fff}
 .nav-toggle{display:none;background:none;border:0;color:#fff;font-size:1.35rem;line-height:1;padding:6px 10px;cursor:pointer;margin-left:auto}
-@media(max-width:640px){.nav-in{justify-content:space-between;padding:3px 0}.nav-toggle{display:inline-flex}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(3,41,31,.97);flex-direction:column;flex-wrap:nowrap;padding:6px 12px 10px;gap:2px}.nav-links.open{display:flex}.nav-links a{padding:9px 10px;font-size:.95rem}}
+@media(max-width:640px){.nav-in{justify-content:space-between;padding:3px 0}.nav-name{display:none}.nav-toggle{display:inline-flex}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(3,41,31,.97);flex-direction:column;flex-wrap:nowrap;padding:6px 12px 10px;gap:2px}.nav-links.open{display:flex}.nav-links a{padding:9px 10px;font-size:.95rem}}
 
 /* ── hero with parallax Makkah ── */
 .hero{position:relative;color:#fff;overflow:hidden;isolation:isolate}
@@ -211,6 +212,7 @@ footer .credit{color:#93a89b;font-size:.82rem;margin-top:18px}
 
 <nav class="nav">
   <div class="wrap nav-in">
+    <a class="nav-name" href="#top">শেখ মাহমুদুল হাসান</a>
     <div class="nav-links">
       <a href="#imamoti">ইমামতি</a>
       <a href="#tadbir">তদবির</a>
