@@ -30,7 +30,7 @@ body{margin:0;font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--
 .page-bg .pb{position:absolute;left:0;right:0;background-size:cover;background-repeat:no-repeat}
 .pb-makka{top:0;height:58%;background-image:url("File/Makka.jpg");background-position:center 32%}
 .pb-madina{bottom:0;height:58%;background-image:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Masjid_Nabawi_The_Prophet%27s_Mosque%2C_Madina.jpg/960px-Masjid_Nabawi_The_Prophet%27s_Mosque%2C_Madina.jpg");background-position:center 55%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
-.page-bg .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,246,240,.50) 0%,rgba(247,246,240,.58) 35%,rgba(247,246,240,.96) 58%,rgba(247,246,240,.96) 100%)}
+.page-bg .veil{position:absolute;inset:0;background:rgba(247,246,240,.96)}
 h1,h2,h3,.serif{font-family:"Noto Serif Bengali",serif}
 img{max-width:100%;display:block}
 a{color:var(--green-800)}
@@ -48,22 +48,22 @@ button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]
 .nav-links a{color:#26332e;text-decoration:none;font-size:.95rem;padding:6px 12px;border-radius:10px;min-height:30px;display:inline-flex;align-items:center}
 .nav-links a:hover{background:#eef6f2;color:#004b39}
 .nav-toggle{display:none;background:none;border:0;color:#004b39;font-size:1.35rem;line-height:1;padding:6px 10px;cursor:pointer;margin-left:auto}
-@media(max-width:640px){.nav-in{justify-content:space-between;padding:3px 0}.nav-toggle{display:inline-flex}.nav-links{display:none;position:absolute;top:calc(100% + 6px);right:12px;left:auto;width:max-content;min-width:220px;background:rgba(247,246,240,.98);border:1px solid #e5e2d7;border-radius:14px;box-shadow:0 18px 36px -12px rgba(38,51,46,.35);flex-direction:column;flex-wrap:nowrap;padding:8px;gap:2px}.nav-links.open{display:flex}.nav-links a{padding:10px 12px;font-size:.95rem}}
+@media(max-width:640px){.nav-in{justify-content:space-between;padding:3px 0}.nav-toggle{display:inline-flex}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(247,246,240,.98);flex-direction:column;flex-wrap:nowrap;padding:6px 12px 10px;gap:2px}.nav-links.open{display:flex}.nav-links a{padding:9px 10px;font-size:.95rem}}
 
 /* ── hero with parallax Makkah ── */
 .hero{position:relative;color:var(--ink);overflow:hidden;isolation:isolate}
 .hero-bg{position:absolute;inset:-18% 0;z-index:-2;background:url("File/Makka.jpg") center 38%/cover no-repeat;will-change:transform}
-.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(247,246,240,.50) 0%,rgba(247,246,240,.60) 55%,rgba(247,246,240,.75) 100%)}
+.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(247,246,240,.86) 0%,rgba(247,246,240,.93) 55%,rgba(247,246,240,.97) 100%)}
 .hero-in{padding:56px 0 84px;text-align:center}
-.hadith-ar{font-family:"Amiri",serif;font-size:clamp(1.5rem,4.5vw,2.3rem);line-height:1.9;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.35);margin:0 0 6px}
-.hadith-bn{font-size:clamp(1rem,2.6vw,1.2rem);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.35);margin:0}
-.hadith-src{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5);font-size:.9rem;margin:4px 0 0}
+.hadith-ar{font-family:"Amiri",serif;font-size:clamp(1.5rem,4.5vw,2.3rem);line-height:1.9;color:#004b39;text-shadow:none;margin:0 0 6px}
+.hadith-bn{font-size:clamp(1rem,2.6vw,1.2rem);color:var(--ink);margin:0}
+.hadith-src{color:var(--ink-soft);font-size:.9rem;margin:4px 0 0}
 .profile-3d{width:172px;height:172px;margin:38px auto 0;border-radius:50%;padding:6px;background:conic-gradient(from 210deg,var(--gold),#f3df9a,var(--gold-dark),var(--gold));box-shadow:0 24px 44px -16px rgba(38,51,46,.35),0 0 0 10px rgba(185,150,79,.14);animation:floaty 6s ease-in-out infinite}
 .profile-3d img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid var(--green-950)}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.hero h1{font-size:clamp(2.1rem,6vw,3.4rem);margin:22px 0 4px;font-weight:800;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55),0 0 4px rgba(0,0,0,.35)}
-.hero-role{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.35);font-size:clamp(1.05rem,3vw,1.3rem);font-weight:600;margin:0 0 18px;letter-spacing:.02em}
-.hero-bio{max-width:680px;margin:0 auto;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.35);font-size:1.02rem}
+.hero h1{font-size:clamp(2.1rem,6vw,3.4rem);margin:22px 0 4px;font-weight:800;color:#004b39;text-shadow:none}
+.hero-role{color:var(--gold-dark);font-size:clamp(1.05rem,3vw,1.3rem);font-weight:600;margin:0 0 18px;letter-spacing:.02em}
+.hero-bio{max-width:680px;margin:0 auto;color:var(--ink-soft);font-size:1.02rem}
 .gold-rule{width:120px;height:3px;margin:26px auto 0;border-radius:99px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 
 /* ── 3D path cards ── */
@@ -85,8 +85,6 @@ section{padding:74px 0 10px}
 .sec-head{text-align:center;max-width:640px;margin:0 auto 34px}
 .sec-head h2{font-size:clamp(1.7rem,4.5vw,2.3rem);margin:0 0 8px;color:var(--green-900)}
 .sec-head p{margin:0;color:var(--ink-soft)}
-#tadbir .sec-head h2,#writing .sec-head h2,#contact .sec-head h2{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55),0 0 4px rgba(0,0,0,.35)}
-#tadbir .sec-head p,#writing .sec-head p,#contact .sec-head p{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.35)}
 .sec-head .gold-rule{margin-top:16px}
 
 /* glass panel over Madina */
@@ -97,18 +95,6 @@ section{padding:74px 0 10px}
 .madina-in h3{color:#004b39;margin:0 0 10px;font-size:1.5rem}
 .madina-in p{margin:0 0 12px;max-width:760px}
 @media(max-width:640px){.madina-in{padding:32px 22px}}
-
-/* ── topic glass bands: Makkah for bayan/imam parts, Madinah for tadbir ── */
-.sec-glass{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow-deep);isolation:isolate;padding:38px 30px}
-.sec-glass::before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-repeat:no-repeat;background-position:center 20%}
-.sec-glass::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(247,246,240,.94) 42%,rgba(247,246,240,.88) 78%,rgba(247,246,240,.82))}
-.sec-makka::before{background-image:url("File/Makka.jpg")}
-#imamoti .card,#imamoti .month-block,#mahfil .card{background:rgba(255,255,255,.40)}
-@media(max-width:640px){.sec-glass{padding:28px 20px}}
-/* glass card with its own picture (tadbir FAQ) — same look as the Ruqyah band */
-.card.glass-madina{position:relative;overflow:hidden;isolation:isolate;background:transparent}
-.card.glass-madina::before{content:"";position:absolute;inset:0;z-index:-2;background:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Masjid_Nabawi_The_Prophet%27s_Mosque%2C_Madina.jpg/960px-Masjid_Nabawi_The_Prophet%27s_Mosque%2C_Madina.jpg") center 30%/cover no-repeat}
-.card.glass-madina::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(247,246,240,.94) 42%,rgba(247,246,240,.88) 78%,rgba(247,246,240,.82))}
 
 /* khutba list */
 .month-block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-card);margin-bottom:18px;overflow:hidden}
@@ -167,10 +153,10 @@ button.article-card{font-family:inherit;text-align:left;cursor:pointer;width:100
 .contact-item b{display:block;font-size:1rem;line-height:1.4}
 .contact-item span{font-size:.88rem;color:var(--ink-soft);word-break:break-all}
 
-footer{margin-top:28px;background:#faf5e8;color:#6c7772;border-top:1px solid #e5e2d7;padding:10px 0 9px;text-align:center}
-footer .fname{font-family:"Noto Serif Bengali",serif;font-size:.85rem;color:#004b39;margin:0}
-footer p{margin:2px 0;font-size:.72rem}
-footer .credit{color:#6c7772;font-size:.68rem;margin-top:2px}
+footer{margin-top:80px;background:#faf5e8;color:#6c7772;border-top:1px solid #e5e2d7;padding:44px 0 34px;text-align:center}
+footer .fname{font-family:"Noto Serif Bengali",serif;font-size:1.3rem;color:#004b39;margin:0 0 4px}
+footer p{margin:4px 0;font-size:.92rem}
+footer .credit{color:#6c7772;font-size:.82rem;margin-top:18px}
 
 /* ── modal ── */
 .modal-back{position:fixed;inset:0;z-index:100;background:rgba(2,25,18,.72);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:22px 14px;overflow-y:auto}
@@ -278,7 +264,7 @@ footer .credit{color:#6c7772;font-size:.68rem;margin-top:2px}
   </div>
 
   <!-- ═══ IMAMOTI + KHUTBA ═══ -->
-  <section id="imamoti" class="sec-glass sec-makka">
+  <section id="imamoti">
     <div class="sec-head">
       <h2>ইমামতি (খুতবাসহ)</h2>
       <p>ইমাম ও খতিব হিসেবে নামাজের ইমামতি, জুমার খুতবা ও বয়ানের মাধ্যমে দ্বীনের খিদমত।</p>
@@ -360,7 +346,7 @@ footer .credit{color:#6c7772;font-size:.68rem;margin-top:2px}
       </div>
     </div>
 
-    <div class="card glass-madina" style="margin-bottom:22px">
+    <div class="card" style="margin-bottom:22px">
       <h3>সাধারণ প্রশ্ন</h3>
       <p class="faq-q">রুকইয়াহ কি জায়েজ?</p>
       <p class="faq-a">হ্যাঁ। কুরআনের আয়াত ও সহিহ দোয়া দিয়ে ঝাড়ফুক করা সুন্নাহসম্মত, তবে শর্ত হলো পাঠ করা কথা বোধগম্য হতে হবে, তাতে শিরক থাকবে না এবং বিশ্বাস রাখতে হবে যে, আরোগ্য দেন একমাত্র আল্লাহ।</p>
@@ -374,7 +360,7 @@ footer .credit{color:#6c7772;font-size:.68rem;margin-top:2px}
   </section>
 
   <!-- ═══ MAHFIL ═══ -->
-  <section id="mahfil" class="sec-glass sec-makka">
+  <section id="mahfil">
     <div class="sec-head">
       <h2>মাহফিলের দাওয়াত</h2>
       <p>ওয়াজ মাহফিল, সীরাত মাহফিল, ইসলাহি ��জলিসসহ যেকোনো দ্বীনি অনুষ্ঠানে বয়ানের জন্য দাওয়াত দিতে পারেন।</p>
@@ -466,8 +452,10 @@ footer .credit{color:#6c7772;font-size:.68rem;margin-top:2px}
 
 <footer>
   <div class="wrap">
-    <p class="fname">শেখ মাহমুদুল হাসান — ইমাম ও খতিব, মুদাব্বির</p>
-    <p class="credit">© ২০২৭ শেখ মাহমুদুল হাসান, All rights reserved · মদিনার ছবি: Muhammad Mahdi Karim, Wikimedia Commons</p>
+    <p class="fname">শেখ মাহমুদুল হাসান</p>
+    <p>ইমাম ও খতিব, মুদাব্বির</p>
+    <p>© 2026 Shekh Mahmudul Hasan. All Rights Reserved.</p>
+    <p class="credit">মদিনার ছবি: Muhammad Mahdi Karim, Wikimedia Commons</p>
   </div>
 </footer>
 
