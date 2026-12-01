@@ -47,13 +47,13 @@ button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]
 .ribbon{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,var(--gold-dark),var(--gold) 30%,var(--gold-light) 55%,var(--gold) 80%,var(--gold-dark));color:#231a02;text-align:center;font-weight:700;font-size:.95rem;padding:9px 16px;box-shadow:0 4px 18px rgba(0,0,0,.35);letter-spacing:.01em}
 
 /* ── nav ── */
-.nav{position:sticky;top:42px;z-index:55;background:rgba(3,41,31,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,162,39,.35)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
-.nav-name{color:#fff;font-family:"Noto Serif Bengali",serif;font-weight:700;font-size:1.05rem;text-decoration:none;white-space:nowrap}
+.nav{position:sticky;top:0;z-index:55;background:rgba(3,41,31,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,162,39,.35)}
+.nav-in{display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 0}
 .nav-links{display:flex;gap:4px;flex-wrap:wrap}
-.nav-links a{color:#dcebe2;text-decoration:none;font-size:.95rem;padding:8px 12px;border-radius:10px;min-height:36px;display:inline-flex;align-items:center}
+.nav-links a{color:#dcebe2;text-decoration:none;font-size:.95rem;padding:6px 12px;border-radius:10px;min-height:30px;display:inline-flex;align-items:center}
 .nav-links a:hover{background:rgba(201,162,39,.22);color:#fff}
-@media(max-width:640px){.nav-in{flex-direction:column;gap:2px;padding:8px 0}.nav-links{justify-content:center}.nav-links a{padding:8px 9px;font-size:.9rem}.nav-name{font-size:1rem}}
+.nav-toggle{display:none;background:none;border:0;color:#fff;font-size:1.35rem;line-height:1;padding:6px 10px;cursor:pointer;margin-left:auto}
+@media(max-width:640px){.nav-in{justify-content:space-between;padding:3px 0}.nav-toggle{display:inline-flex}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(3,41,31,.97);flex-direction:column;flex-wrap:nowrap;padding:6px 12px 10px;gap:2px}.nav-links.open{display:flex}.nav-links a{padding:9px 10px;font-size:.95rem}}
 
 /* ── hero with parallax Makkah ── */
 .hero{position:relative;color:#fff;overflow:hidden;isolation:isolate}
@@ -211,7 +211,6 @@ footer .credit{color:#93a89b;font-size:.82rem;margin-top:18px}
 
 <nav class="nav">
   <div class="wrap nav-in">
-    <a class="nav-name" href="#top">শেখ মাহমুদুল হাসান</a>
     <div class="nav-links">
       <a href="#imamoti">ইমামতি</a>
       <a href="#tadbir">তদবির</a>
@@ -219,8 +218,22 @@ footer .credit{color:#93a89b;font-size:.82rem;margin-top:18px}
       <a href="#writing">লেখালেখি</a>
       <a href="#contact">যোগাযোগ</a>
     </div>
+    <button class="nav-toggle" type="button" aria-label="মেনু" aria-expanded="false">&#9776;</button>
   </div>
 </nav>
+<script>
+(function(){
+  var t=document.querySelector('.nav-toggle'),l=document.querySelector('.nav-links');
+  if(!t||!l)return;
+  t.addEventListener('click',function(){
+    var open=l.classList.toggle('open');
+    t.setAttribute('aria-expanded',open?'true':'false');
+  });
+  l.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){l.classList.remove('open');t.setAttribute('aria-expanded','false');});
+  });
+})();
+</script>
 
 <!-- ═══ HERO ═══ -->
 <header class="hero" id="top">
@@ -275,14 +288,13 @@ footer .credit{color:#93a89b;font-size:.82rem;margin-top:18px}
         <h3>ইমাম ও খতিব হিসেবে</h3>
         <p>পাঁচ ওয়াক্ত নামাজের ইমামতি এবং জুমার দিনে খুতবা ও বয়ান পেশ করা আমার নিয়মিত খিদমত। কুরআন-সুন্নাহর সহজ ও প্রাঞ্জল উপস্থাপনার মাধ্যমে মুসল্লিদের দ্বীনি জীবন গঠনে ভূমিকা রাখার চেষ্টা করি।</p>
       </div>
-      <div class="card tilt">
+      <a class="card article-card tilt" href="https://www.youtube.com/@shekhmahmudulhasan" target="_blank" rel="noopener">
         <h3>ঈদের বয়ান</h3>
         <p>ঈদুল ফিতর ও ঈদুল আজহার খুতবা ও বয়ানে ঈদের শিক্ষা, ত্যাগ ও সামাজিক সম্প্রীতির বার্তা তুলে ধরা হয়। ঈদের বয়ানগুলো ইউটিউব চ্যানেলেও পাওয়া যায়।</p>
-        <p style="margin-top:12px"><a href="https://www.youtube.com/@shekhmahmudulhasan" target="_blank" rel="noopener"><b>ইউটিউব চ্যানেল: Shekh Mahmudul Hasan →</b></a></p>
-      </div>
+      </a>
     </div>
 
-    <h3 class="serif" style="font-size:1.35rem;margin:30px 0 6px;color:var(--green-900)">সারা বছরের জুমার বয়ানের তালিকা</h3>
+    <h3 class="serif" style="font-size:1.35rem;margin:30px 0 6px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)">সারা বছরের জুমার বয়ানের তালিকা</h3>
     <p style="color:var(--ink-soft);margin:0 0 18px">মাস অনুযায়ী সাজানো জুমার বয়ানের তালিকা। (এগুলো নমুনা এন্ট্রি — আসল তালিকা পরে বসানো হবে।)</p>
 
     <details class="month-block" open>
@@ -363,7 +375,7 @@ footer .credit{color:#93a89b;font-size:.82rem;margin-top:18px}
   <section id="mahfil">
     <div class="sec-head">
       <h2>মাহফিলের দাওয়াত</h2>
-      <p>ওয়াজ মাহফিল, সীরাত মাহফিল, ইসলাহি মজলিসসহ যেকোনো দ্বীনি অনুষ্ঠানে বয়ানের জন্য দাওয়াত দিতে পারেন।</p>
+      <p>ওয়াজ মাহফিল, সীরাত মাহফিল, ইসলাহি ��জলিসসহ যেকোনো দ্বীনি অনুষ্ঠানে বয়ানের জন্য দাওয়াত দিতে পারেন।</p>
       <div class="gold-rule"></div>
     </div>
     <div class="card center tilt" style="max-width:640px;margin:0 auto">
